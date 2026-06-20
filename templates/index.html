@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATS Resume Checker</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>ATS Resume Checker</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="file" name="resume" required>
+
+<br><br>
+
+<textarea
+name="jobdesc"
+placeholder="Paste Job Description Here"
+required></textarea>
+
+<br><br>
+
+<button type="submit">
+Check ATS Score
+</button>
+
+</form>
+
+{% if score is not none %}
+
+<h2>ATS Score: {{score}}%</h2>
+
+<h3>Missing Keywords</h3>
+
+<ul>
+{% for item in missing %}
+<li>{{item}}</li>
+{% endfor %}
+</ul>
+
+{% endif %}
+
+<hr>
+
+<p><strong>Shrija Ojha</strong></p>
+<p>YOUR_EMAIL@gmail.com</p>
+
+<a href="https://digitalheroesco.com">
+<button>
+Built for Digital Heroes
+</button>
+</a>
+
+</div>
+
+</body>
+</html>
